@@ -8,7 +8,7 @@ echo "1. Testing Caedo API (FastAPI) connectivity..."
 if curl -s http://localhost:8000/health > /dev/null; then
   echo "✅ CAEDO API is ONLINE"
 else
-  echo "❌ CAEDO API is OFFLINE (Run: cd caedo-api && PYTHONPATH=. python3 api/main.py)"
+  echo "❌ CAEDO API is OFFLINE (Run: ./start.sh from the repo root)"
 fi
 
 # 2. Frontend Connectivity (Caedo)
@@ -16,7 +16,7 @@ echo "2. Testing Caedo (Next.js) connectivity..."
 if curl -s http://localhost:3002 > /dev/null; then
   echo "✅ Caedo Frontend is ONLINE"
 else
-  echo "❌ Caedo Frontend is OFFLINE (Run: cd caedo-web && PORT=3002 npm run dev)"
+  echo "❌ Caedo Frontend is OFFLINE (Run: ./start.sh from the repo root)"
 fi
 
 # 3. AI Generation Route

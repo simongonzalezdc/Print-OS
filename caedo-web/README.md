@@ -39,6 +39,8 @@ Caedo 3D is a local-first web application that lets you design 3D-printable part
 
 ## 🚀 Quick Start
 
+> Running the whole of Print-OS? Use the one command in the root README (`./start.sh` at the repo root): it asks for the keys once and writes `.env.local` for you. The steps below are for the web app alone.
+
 ### Prerequisites
 - Node.js 20+ 
 - npm (bundled with Node 20)  

@@ -21,20 +21,19 @@ Print-OS is a monorepo of three cooperating surfaces:
 
 ## Install / Quick start
 
+One command installs what is missing, asks for your API keys once, and starts the web app and the API:
+
 ```bash
-# 1. Configure environment
-cp env.example .env
-# edit .env with your API keys
-
-# 2. Start the backend (FastAPI)
-cd caedo-api
-PYTHONPATH=. python3 api/main.py
-
-# 3. In a second terminal, start the frontend (Next.js)
-cd caedo-web
-npm install
-PORT=3002 npm run dev   # http://localhost:3002 (the port the smoke test checks)
+bash <(curl -fsSL https://raw.githubusercontent.com/simongonzalezdc/Print-OS/main/start.sh)
 ```
+
+Already inside a checkout? `./start.sh` does the same. A second run skips the install and the questions.
+
+- Asks once for your Z.AI and Anthropic keys (Enter runs without that key) and stores them in `caedo-web/.env.local`, readable by you only.
+- Starts the API on http://localhost:8000 (health: http://localhost:8000/health) and the web app on http://localhost:3002, both on 127.0.0.1 only. Ctrl-C stops both.
+- The one-liner needs git and clones into `./Print-OS`; both forms need Node.js 20 or newer and Python 3.11 or newer (uv is used when it is installed).
+
+Contributors who want the two processes in separate terminals: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Usage
 
