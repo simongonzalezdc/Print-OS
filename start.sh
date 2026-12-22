@@ -115,15 +115,15 @@ fi
 
 # --- web app: node_modules ---------------------------------------------------
 # A stamp of package.json + package-lock.json inside node_modules says "installed for
-# exactly these"; a checkout or a pull changes the files, not reliably their mtimes.
-STAMP="$(cat "$WEB/package.json" "$WEB/package-lock.json" | cksum)"
-if [ ! -x "$WEB/node_modules/.bin/next" ] || [ "$(cat "$WEB/node_modules/.print-os-install" 2>/dev/null)" != "$STAMP" ]; then
+# exactly these". It is written after the install, from the files as npm leaves them
+# (npm install rewrites an out-of-step lock), so a second run matches and skips.
+if [ ! -x "$WEB/node_modules/.bin/next" ] || [ "$(cat "$WEB/node_modules/.print-os-install" 2>/dev/null)" != "$(cat "$WEB/package.json" "$WEB/package-lock.json" | cksum)" ]; then
   log "Installing the web app's npm packages (first run only)"
   if ! (cd "$WEB" && npm ci --no-audit --no-fund --loglevel=error 2>/dev/null); then
     log "  package-lock.json is out of step with package.json (npm ci refused); using npm install instead"
     (cd "$WEB" && npm install --no-audit --no-fund --loglevel=error)
   fi
-  printf '%s\n' "$STAMP" > "$WEB/node_modules/.print-os-install"
+  cat "$WEB/package.json" "$WEB/package-lock.json" | cksum > "$WEB/node_modules/.print-os-install"
 fi
 
 # --- keys: asked once, stored in caedo-web/.env.local (0600), never printed --
